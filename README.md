@@ -105,9 +105,3 @@ Chạy sau khi chuẩn bị bộ ảnh, model, `.env` và chỉ mục để ki�
 
 Lệnh đánh giá dùng seed và các tham số trong `config.yaml`, rồi ghi bảng, biểu đồ và lưới Top-5 vào `outputs/eval/`. Phần định tính dùng 10 ảnh trong CSDL và 5 ảnh chân dung độc lập ngoài chỉ mục (`data/eval_external/external_01.jpg`–`external_05.jpg`). Có thể thay năm đường dẫn `evaluation.external_images` để thử ảnh độc lập khác. [Danh sách ảnh ngoài](data/eval_external/README.md) · [Báo cáo đánh giá](docs/evaluation.md)
 
-## Tài liệu kỹ thuật
-
-- [Sơ đồ offline/online, ERD và khác biệt so với báo cáo gốc](docs/architecture.md)
-- [Hàm, tham số và ví dụ từng module](docs/modules.md)
-- [Ví dụ số liệu từ ảnh đầu vào đến Top-5](docs/pipeline.md)
-- [Nhật ký kiểm chứng từng giai đoạn](docs/PROGRESS.md)
