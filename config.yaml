@@ -1,0 +1,94 @@
+seed: 42
+
+paths:
+  images_dir: data/images
+  model_file: models/face_landmarker.task
+  env_file: .env
+  schema_file: db/schema.sql
+  verify_index_file: db/verify_index.sql
+  diagrams_dir: outputs/diagrams
+  geometry_check_dir: outputs/diagrams/geometry_check
+  queries_dir: outputs/queries
+  evaluation_dir: outputs/eval
+
+dataset:
+  image_count: 1500
+  first_image_id: 1
+  filename_template: "{id}.jpg"
+  width: 224
+  height: 224
+
+landmarks:
+  num_faces: 1
+  min_face_detection_confidence: 0.5
+  min_face_presence_confidence: 0.5
+  check_sample_size: 20
+  check_preview_count: 6
+  geometry_preview_count: 30
+
+features:
+  color:
+    rgb_bins: 16
+    hsv_bins: 16
+  texture:
+    lbp:
+      points: 8
+      radius: 1
+      bins: 59
+      grid: [2, 2]
+    gabor:
+      orientations_degrees: [0, 45, 90, 135]
+      frequencies: [0.1, 0.25]
+  shape:
+    edge_histogram:
+      grid: [4, 4]
+      orientation_bins: 8
+    hog:
+      orientations: 9
+      pixels_per_cell: [32, 32]
+      cells_per_block: [2, 2]
+      block_stride_cells: [1, 1]
+      block_norm: L2-Hys
+  geometry:
+    face_width: [234, 454]
+    face_height: [10, 152]
+    mouth_width: [61, 291]
+    nose_height: [168, 2]
+    left_eye: [263, 249, 390, 373, 374, 380, 381, 382, 362, 398, 384, 385, 386, 387, 388, 466]
+    right_eye: [33, 7, 163, 144, 145, 153, 154, 155, 133, 173, 157, 158, 159, 160, 161, 246]
+    face_oval: [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379,
+                378, 400, 377, 152, 148, 176, 149, 150, 136, 172, 58, 132, 93, 234, 127,
+                162, 21, 54, 103, 67, 109]
+
+similarity:
+  weights:
+    color: 0.20
+    texture: 0.25
+    shape: 0.35
+    geometry: 0.20
+  distance_scaling: sqrt_dim  # sqrt_dim hoặc median
+  top_k: 5
+  trace_top_k: 10
+  exclude_self: false
+
+database:
+  batch_size: 100
+
+presentation:
+  cache_entries: 16
+  demo_crop_fraction: 0.95
+
+evaluation:
+  sample_count: 200
+  brightness_fraction: 0.30
+  noise_sigma: 12.75
+  crop_retention: [0.90, 0.95]
+  rotation_degrees: 5
+  qualitative_inside: 10
+  qualitative_outside: 5
+  external_images:
+    - data/eval_external/external_01.jpg
+    - data/eval_external/external_02.jpg
+    - data/eval_external/external_03.jpg
+    - data/eval_external/external_04.jpg
+    - data/eval_external/external_05.jpg

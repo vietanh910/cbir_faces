@@ -1,0 +1,9 @@
+﻿condition,label,queries,top1,top5,mrr
+all,Tổng,1400,0.9157142857142857,0.96,0.9355623317106395
+flip,Lật ngang,200,0.965,1.0,0.9791666666666665
+brighten,Tăng sáng,200,1.0,1.0,1.0
+darken,Giảm sáng,200,1.0,1.0,1.0
+noise,Nhiễu Gauss,200,0.445,0.72,0.5697696553078095
+crop,Crop / resize,200,1.0,1.0,1.0
+rotate_pos,Xoay +,200,1.0,1.0,1.0
+rotate_neg,Xoay −,200,1.0,1.0,1.0

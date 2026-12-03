@@ -1,0 +1,8 @@
+/.env
+/.venv/
+/models/*.task
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.msi
+/outputs/queries/*/12_trace.json

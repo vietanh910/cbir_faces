@@ -1,0 +1,54 @@
+{
+  "seed": 42,
+  "configuration": {
+    "sample_count": 200,
+    "brightness_fraction": 0.3,
+    "noise_sigma": 12.75,
+    "crop_retention": [
+      0.9,
+      0.95
+    ],
+    "rotation_degrees": 5,
+    "qualitative_inside": 10,
+    "qualitative_outside": 5,
+    "external_images": [
+      "data/eval_external/external_01.jpg",
+      "data/eval_external/external_02.jpg",
+      "data/eval_external/external_03.jpg",
+      "data/eval_external/external_04.jpg",
+      "data/eval_external/external_05.jpg"
+    ]
+  },
+  "indexed_images": 1500,
+  "unique_sources": 200,
+  "transformed_queries": 1400,
+  "landmark_ok": 1397,
+  "index_load_ms": 411.04930004803464,
+  "timings_ms": {
+    "preprocess_landmarks_ms": {
+      "mean": 23.207164928275493,
+      "p50": 24.21624996350147,
+      "p95": 29.93810999614652
+    },
+    "descriptor_ms": {
+      "mean": 84.92968528531492,
+      "p50": 87.21634998801164,
+      "p95": 106.47747501207049
+    },
+    "search_ram_ms": {
+      "mean": 20.092040928429924,
+      "p50": 20.7380999927409,
+      "p95": 26.34714002488181
+    },
+    "pixel_to_results_ms": {
+      "mean": 128.22889114202033,
+      "p50": 130.76734999776818,
+      "p95": 157.39448497188278
+    }
+  },
+  "db_estimated_data_index_bytes": 37371904,
+  "db_tablespace_disk_bytes": 63504384,
+  "python": "3.14.7",
+  "system": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel"
+}
